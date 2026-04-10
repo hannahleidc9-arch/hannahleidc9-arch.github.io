@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABM Strand 🐱✨ Your Purr-fect Future</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Quicksand:wght@300;400;600;700&family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --lavender: #E6E6FA;
+            --light-purple: #D8BFD8;
+            --medium-purple: #DDA0DD;
+            --deep-purple: #9370DB;
+            --soft-pink: #F8E1E7;
+            --white: #FFF9FB;
+            --text-dark: #4A4A6A;
+            --text-light: #7B7B9E;
+            --cat-pink: #FFB6C1;
+            --cat-purple: #DDA0DD;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #F3E5F5 0%, #E1BEE7 30%, #F8E1E7 70%, #FFE4E1 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: var(--text-dark);
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><text y="20" font-size="20">🐾</text></svg>'), auto;
+        }
+
+        /* Floating Cats and Paws */
+        .floating-container {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+            top: 0;
+            left: 0;
+        }
+
+        .floating-item {
+            position: absolute;
+            animation: float-up 20s infinite ease-in-out;
+            opacity: 0.6;
+        }
+
+        .cat-emoji { font-size: 2.5rem; }
+        .paw-emoji { font-size: 1.5rem; }
+        .heart-emoji { font-size: 1.2rem; }
+        .ribbon-emoji { font-size: 2rem; }
+
+        @keyframes float-up {
+            0% { transform: translateY(100vh) rotate(0deg) scale(0.8); opacity: 0; }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.7; }
+            100% { transform: translateY(-100vh) rotate(360deg) scale(1.2); opacity: 0; }
+        }
+
+        /* Cat Paw Prints Trail */
+        .paw-trail {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            font-size: 1.5rem;
+            opacity: 0.8;
+            animation: fade-out 1s forwards;
+        }
+
+        @keyframes fade-out {
+            0% { opacity: 0.8; transform: scale(1); }
+            100% { opacity: 0; transform: scale(0.5); }
+        }
+
+        /* Landing Page */
+        .landing-page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #F3E5F5 0%, #E1BEE7 40%, #F8E1E7 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+            overflow: hidden;
+        }
+
+        .landing-page.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .landing-bg-pattern {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(221, 160, 221, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 182, 193, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(147, 112, 219, 0.1) 0%, transparent 30%);
+            z-index: 0;
+        }
+
+        .cat-silhouette {
+            position: absolute;
+            font-size: 8rem;
+            opacity: 0.1;
+            animation: cat-float 8s infinite ease-in-out;
+        }
+
+        .cat-1 { top: 10%; left: 5%; animation-delay: 0s; }
+        .cat-2 { top: 60%; right: 10%; animation-delay: 2s; }
+        .cat-3 { bottom: 20%; left: 15%; animation-delay: 4s; }
+
+        @keyframes cat-float {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        .landing-content {
+            text-align: center;
+            padding: 50px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(15px);
+            border-radius: 40px;
+            box-shadow: 
+                0 20px 60px rgba(147, 112, 219, 0.2),
+                inset 0 0 0 3px rgba(255, 255, 255, 0.8),
+                inset 0 0 30px rgba(221, 160, 221, 0.2);
+            border: 3px solid rgba(221, 160, 221, 0.3);
+            max-width: 650px;
+            position: relative;
+            z-index: 10;
+            animation: gentle-bounce 4s infinite ease-in-out;
+        }
+
+        @keyframes gentle-bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .cat-mascot {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            animation: cat-wiggle 2s infinite;
+            filter: drop-shadow(0 5px 15px rgba(147, 112, 219, 0.3));
+        }
+
+        @keyframes cat-wiggle {
+            0%, 100% { transform: rotate(-5deg) scale(1); }
+            25% { transform: rotate(5deg) scale(1.05); }
+            50% { transform: rotate(-3deg) scale(1); }
+            75% { transform: rotate(3deg) scale(1.05); }
+        }
+
+        .landing-title {
+            font-family: 'Fredoka', cursive;
+            font-size: 3.5rem;
+            color: var(--deep-purple);
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 0px rgba(221, 160, 221, 0.3);
+            letter-spacing: 2px;
+        }
+
+        .landing-subtitle {
+            font-size: 1.3rem;
+            color: var(--text-light);
+            margin-bottom: 30px;
+            font-weight: 400;
+            background: linear-gradient(90deg, var(--deep-purple), var(--medium-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .enter-btn {
+            background: linear-gradient(135deg, var(--medium-purple) 0%, var(--deep-purple) 100%);
+            color: white;
+            border: none;
+            padding: 22px 55px;
+            font-size: 1.4rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Fredoka', cursive;
+            font-weight: 600;
+            letter-spacing: 1px;
+            box-shadow: 
+                0 10px 30px rgba(147, 112, 219, 0.4),
+                0 0 0 4px rgba(255, 255, 255, 0.5),
+                inset 0 0 20px rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 100;
+        }
+
+        .enter-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 
+                0 20px 40px rgba(147, 112, 219, 0.5),
+                0 0 0 6px rgba(255, 255, 255, 0.6),
+                inset 0 0 30px rgba(255, 255, 255, 0.4);
+        }
+
+        .enter-btn:active {
+            transform: translateY(-2px) scale(0.98);
+        }
+
+        .enter-btn::before {
+            content: '🐾';
+            position: absolute;
+            left: 20px;
+            opacity: 0;
+            transition: all 0.3s;
+            animation: paw-wave 1s infinite;
+        }
+
+        .enter-btn::after {
+            content: '🐾';
+            position: absolute;
+            right: 20px;
+            opacity: 0;
+            transition: all 0.3s;
+            animation: paw-wave 1s infinite reverse;
+        }
+
+        .enter-btn:hover::before {
+            opacity: 1;
+            left: 15px;
+        }
+
+        .enter-btn:hover::after {
+            opacity: 1;
+            right: 15px;
+        }
+
+        @keyframes paw-wave {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(20deg); }
+        }
+
+        .yarn-ball {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle at 30% 30%, var(--soft-pink), var(--cat-purple));
+            border-radius: 50%;
+            opacity: 0.2;
+            animation: yarn-roll 10s infinite linear;
+        }
+
+        .yarn-1 { top: 15%; right: 20%; }
+        .yarn-2 { bottom: 25%; left: 10%; animation-direction: reverse; animation-duration: 15s; }
+
+        @keyframes yarn-roll {
+            0% { transform: rotate(0deg) translateX(0); }
+            50% { transform: rotate(180deg) translateX(30px); }
+            100% { transform: rotate(360deg) translateX(0); }
+        }
+
+        /* Main Content */
+        .main-content {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+            padding: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: none;
+        }
+
+        .main-content.visible {
+            opacity: 1;
+            transform: translateY(0);
+            display: block;
+        }
+
+        /* Header with Cat Ears */
+        header {
+            text-align: center;
+            padding: 80px 20px 60px;
+            position: relative;
+        }
+
+        .cat-ears {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 80px;
+            z-index: 5;
+        }
+
+        .ear {
+            width: 0;
+            height: 0;
+            border-left: 25px solid transparent;
+            border-right: 25px solid transparent;
+            border-bottom: 40px solid var(--medium-purple);
+            position: relative;
+            animation: ear-twitch 3s infinite;
+        }
+
+        .ear::after {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: -15px;
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-bottom: 25px solid var(--soft-pink);
+        }
+
+        .ear:nth-child(2) { animation-delay: 1.5s; }
+
+        @keyframes ear-twitch {
+            0%, 90%, 100% { transform: rotate(0deg); }
+            95% { transform: rotate(-10deg); }
+        }
+
+        .header-decoration {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            display: block;
+            animation: float-gentle 3s infinite ease-in-out;
+        }
+
+        @keyframes float-gentle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h1 {
+            font-family: 'Fredoka', cursive;
+            font-size: 3.5rem;
+            color: var(--deep-purple);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+            text-shadow: 2px 2px 0px rgba(221, 160, 221, 0.3);
+        }
+
+        h1::before, h1::after {
+            content: '🐱';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2.5rem;
+            animation: cat-peek 2s infinite;
+        }
+
+        h1::before { left: -60px; animation-delay: 0s; }
+        h1::after { right: -60px; animation-delay: 1s; }
+
+        @keyframes cat-peek {
+            0%, 100% { transform: translateY(-50%) scale(1); }
+            50% { transform: translateY(-50%) scale(1.2) rotate(10deg); }
+        }
+
+        .tagline {
+            font-size: 1.3rem;
+            color: var(--text-light);
+            background: rgba(255, 255, 255, 0.8);
+            display: inline-block;
+            padding: 15px 40px;
+            border-radius: 30px;
+            border: 3px solid var(--light-purple);
+            box-shadow: 0 5px 20px rgba(147, 112, 219, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tagline::before {
+            content: '🧶';
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.2rem;
+        }
+
+        .tagline::after {
+            content: '🧶';
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.2rem;
+        }
+
+        /* Why ABM Section - Cat Themed Cards */
+        .why-section {
+            margin: 60px 0;
+            padding: 50px;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 40px;
+            box-shadow: 
+                0 15px 50px rgba(147, 112, 219, 0.15),
+                inset 0 0 0 3px rgba(255, 255, 255, 0.9);
+            border: 3px solid rgba(221, 160, 221, 0.3);
+            position: relative;
+        }
+
+        .why-section::before {
+            content: '🐾';
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 3rem;
+            background: white;
+            padding: 0 20px;
+            border-radius: 50%;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .section-title {
+            font-family: 'Fredoka', cursive;
+            font-size: 2.8rem;
+            color: var(--deep-purple);
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title .cat-face {
+            display: inline-block;
+            animation: cat-nod 2s infinite;
+        }
+
+        @keyframes cat-nod {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(10deg); }
+        }
+
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .reason-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(248, 225, 231, 0.6));
+            padding: 35px;
+            border-radius: 25px;
+            border: 3px solid var(--light-purple);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(147, 112, 219, 0.1);
+        }
+
+        .reason-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(221, 160, 221, 0.15) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .reason-card:hover {
+            transform: translateY(-15px) rotate(2deg) scale(1.02);
+            box-shadow: 0 25px 50px rgba(147, 112, 219, 0.2);
+            border-color: var(--medium-purple);
+        }
+
+        .reason-card:hover::before {
+            opacity: 1;
+        }
+
+        .reason-card::after {
+            content: '🐾';
+            position: absolute;
+            bottom: 10px;
+            right: 15px;
+            font-size: 1.5rem;
+            opacity: 0.3;
+            transform: rotate(-20deg);
+        }
+
+        .reason-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            display: block;
+            animation: icon-bounce 2s infinite;
+        }
+
+        @keyframes icon-bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .reason-title {
+            font-family: 'Fredoka', cursive;
+            font-size: 1.4rem;
+            color: var(--deep-purple);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .reason-text {
+            color: var(--text-light);
+            line-height: 1.7;
+            font-size: 1rem;
+        }
+
+        /* Professions Section - Cat House Cards */
+        .professions-section {
+            margin: 80px 0;
+            position: relative;
+        }
+
+        .professions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 35px;
+            margin-top: 50px;
+        }
+
+        .profession-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 30px;
+            overflow: hidden;
+            border: 4px solid var(--light-purple);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+            box-shadow: 0 15px 40px rgba(147, 112, 219, 0.15);
+        }
+
+        .profession-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--medium-purple) 0px,
+                var(--medium-purple) 20px,
+                transparent 20px,
+                transparent 40px
+            );
+            opacity: 0.5;
+        }
+
+        .profession-card:hover {
+            transform: scale(1.05) rotate(-2deg);
+            box-shadow: 0 30px 60px rgba(147, 112, 219, 0.3);
+            border-color: var(--medium-purple);
+            z-index: 10;
+        }
+
+        .profession-header {
+            background: linear-gradient(135deg, var(--light-purple) 0%, var(--medium-purple) 100%);
+            padding: 30px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .profession-header::after {
+            content: '🐱';
+            position: absolute;
+            font-size: 4rem;
+            opacity: 0.2;
+            right: -10px;
+            bottom: -10px;
+            transform: rotate(-15deg);
+        }
+
+        .profession-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            display: block;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.2));
+            animation: profession-float 3s infinite ease-in-out;
+        }
+
+        @keyframes profession-float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+
+        .profession-name {
+            font-family: 'Fredoka', cursive;
+            font-size: 1.6rem;
+            font-weight: 600;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .profession-content {
+            padding: 30px;
+            position: relative;
+        }
+
+        .profession-content::before {
+            content: '❝';
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 3rem;
+            color: var(--light-purple);
+            opacity: 0.3;
+            font-family: serif;
+        }
+
+        .profession-desc {
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-size: 1rem;
+            text-indent: 20px;
+        }
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .skills-tag {
+            display: inline-flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--soft-pink), rgba(221, 160, 221, 0.3));
+            color: var(--deep-purple);
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 2px solid var(--light-purple);
+            transition: all 0.3s;
+        }
+
+        .skills-tag::before {
+            content: '🐾';
+            margin-right: 5px;
+            font-size: 0.9rem;
+        }
+
+        .skills-tag:hover {
+            transform: scale(1.1) rotate(5deg);
+            background: var(--medium-purple);
+            color: white;
+        }
+
+        .salary-info {
+            margin-top: 20px;
+            padding: 15px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.8), rgba(248, 225, 231, 0.5));
+            border-radius: 20px;
+            border: 2px dashed var(--medium-purple);
+            font-size: 1rem;
+            color: var(--deep-purple);
+            font-weight: 700;
+            text-align: center;
+            position: relative;
+        }
+
+        .salary-info::before {
+            content: '💰';
+            margin-right: 8px;
+        }
+
+        /* Interactive Quote Box */
+        .interactive-quote {
+            background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(248, 225, 231, 0.9));
+            border: 4px solid var(--medium-purple);
+            border-radius: 40px;
+            padding: 50px;
+            margin: 80px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(147, 112, 219, 0.2);
+        }
+
+        .interactive-quote::before,
+        .interactive-quote::after {
+            content: '🐱';
+            position: absolute;
+            font-size: 3rem;
+            opacity: 0.2;
+            animation: cat-sleep 4s infinite;
+        }
+
+        .interactive-quote::before { top: 20px; left: 30px; }
+        .interactive-quote::after { bottom: 20px; right: 30px; animation-delay: 2s; }
+
+        @keyframes cat-sleep {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1) rotate(5deg); }
+        }
+
+        .quote-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--deep-purple);
+            font-style: italic;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        .quote-author {
+            margin-top: 25px;
+            color: var(--text-light);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .quote-paws {
+            margin-top: 20px;
+            font-size: 2rem;
+            letter-spacing: 10px;
+            animation: paw-print 1s infinite;
+        }
+
+        @keyframes paw-print {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--medium-purple) 0%, var(--deep-purple) 100%);
+            border-radius: 40px;
+            padding: 60px;
+            margin: 80px 0;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(147, 112, 219, 0.4);
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255,255,255,0.05) 10px,
+                rgba(255,255,255,0.05) 20px
+            );
+            animation: slide 20s linear infinite;
+        }
+
+        @keyframes slide {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .cta-title {
+            font-family: 'Fredoka', cursive;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .cta-button {
+            background: white;
+            color: var(--deep-purple);
+            border: none;
+            padding: 20px 50px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Fredoka', cursive;
+            font-weight: 600;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            position: relative;
+            z-index: 1;
+            margin-top: 20px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 60px 40px;
+            color: var(--text-light);
+            font-size: 1rem;
+            margin-top: 80px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 40px 40px 0 0;
+            position: relative;
+        }
+
+        .footer-cats {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            animation: cats-play 3s infinite;
+        }
+
+        @keyframes cats-play {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .social-links {
+            margin: 30px 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            font-size: 1.5rem;
+            color: var(--medium-purple);
+            transition: all 0.3s;
+            border: 3px solid var(--light-purple);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .social-links a:hover {
+            transform: scale(1.2) rotate(15deg);
+            background: var(--medium-purple);
+            color: white;
+            border-color: var(--deep-purple);
+        }
+
+        /* Scroll Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px) rotate(2deg);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0) rotate(0);
+        }
+
+        /* Cat Cursor Trail */
+        .cursor-cat {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            font-size: 2rem;
+            transition: all 0.1s;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .landing-title { font-size: 2.5rem; }
+            h1 { font-size: 2.5rem; }
+            h1::before, h1::after { display: none; }
+            .section-title { font-size: 2rem; }
+            .quote-text { font-size: 1.4rem; }
+            .professions-grid { grid-template-columns: 1fr; }
+            .reasons-grid { grid-template-columns: 1fr; }
+            .cat-ears { gap: 60px; }
+            .ear { border-left-width: 20px; border-right-width: 20px; border-bottom-width: 30px; }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 15px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--lavender);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(var(--medium-purple), var(--deep-purple));
+            border-radius: 10px;
+            border: 3px solid var(--lavender);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(var(--deep-purple), var(--medium-purple));
+        }
+
+        /* Loading Animation */
+        .loading-cat {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 5rem;
+            z-index: 2000;
+            animation: cat-spin 1s infinite;
+        }
+
+        @keyframes cat-spin {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        .loading-cat.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Background Elements -->
+    <div class="floating-container" id="floatingContainer"></div>
+
+    <!-- Landing Page -->
+    <div class="landing-page" id="landingPage">
+        <div class="landing-bg-pattern"></div>
+        <div class="cat-silhouette cat-1">🐱</div>
+        <div class="cat-silhouette cat-2">🐱</div>
+        <div class="cat-silhouette cat-3">🐱</div>
+        <div class="yarn-ball yarn-1"></div>
+        <div class="yarn-ball yarn-2"></div>
+        
+        <div class="landing-content">
+            <div class="cat-mascot">🐱</div>
+            <h1 class="landing-title">Welcome to ABM</h1>
+            <p class="landing-subtitle">Accountancy, Business & Management Strand</p>
+            <button class="enter-btn" id="enterBtn" onclick="enterSite()">
+                Click to Enter
+            </button>
+            <p style="margin-top: 25px; color: var(--text-light); font-size: 1rem; font-weight: 500;">
+                <span style="font-size: 1.2rem;">🐾</span> Discover your purr-fect future in business <span style="font-size: 1.2rem;">🐾</span>
+            </p>
+        </div>
+    </div>
+
+    <!-- Loading Cat -->
+    <div class="loading-cat" id="loadingCat">🐱</div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        <header>
+            <div class="cat-ears">
+                <div class="ear"></div>
+                <div class="ear"></div>
+            </div>
+            <span class="header-decoration">🎀 🐱 💜 🐱 🎀</span>
+            <h1>ABM Strand</h1>
+            <p class="tagline">Where Future Business Leaders Begin Their Journey</p>
+        </header>
+
+        <!-- Why Choose ABM Section -->
+        <section class="why-section fade-in">
+            <h2 class="section-title"><span class="cat-face">🐱</span> Why Choose ABM? <span class="cat-face">🐱</span></h2>
+            <div class="reasons-grid">
+                <div class="reason-card">
+                    <span class="reason-icon">💼</span>
+                    <h3 class="reason-title">Practical Skills</h3>
+                    <p class="reason-text">Learn real-world business skills like financial management, marketing strategies, and entrepreneurship that you can apply immediately. Just like a curious cat exploring new territories!</p>
+                </div>
+                <div class="reason-card">
+                    <span class="reason-icon">🚀</span>
+                    <h3 class="reason-title">High Demand Careers</h3>
+                    <p class="reason-text">Business graduates are always in demand. Every company needs skilled professionals in accounting, management, and operations. Always land on your feet like a cat!</p>
+                </div>
+                <div class="reason-card">
+                    <span class="reason-icon">🌟</span>
+                    <h3 class="reason-title">Versatile Pathways</h3>
+                    <p class="reason-text">ABM opens doors to countless college courses: Business Administration, Accountancy, Marketing, Entrepreneurship, and more! Nine lives, nine career paths!</p>
+                </div>
+                <div class="reason-card">
+                    <span class="reason-icon">💰</span>
+                    <h3 class="reason-title">Financial Literacy</h3>
+                    <p class="reason-text">Master money management, investing, and financial planning—skills that benefit you personally and professionally for life. Manage your treats wisely!</p>
+                </div>
+                <div class="reason-card">
+                    <span class="reason-icon">🤝</span>
+                    <h3 class="reason-title">Leadership Development</h3>
+                    <p class="reason-text">Develop confidence, communication skills, and leadership qualities through presentations, group projects, and business simulations. Be the alpha cat!</p>
+                </div>
+                <div class="reason-card">
+                    <span class="reason-icon">🎓</span>
+                    <h3 class="reason-title">College Ready</h3>
+                    <p class="reason-text">ABM subjects align perfectly with college business courses, giving you a head start on your degree and better understanding. Pounce ahead of the competition!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quote Section -->
+        <div class="interactive-quote fade-in">
+            <p class="quote-text">
+                "The best investment you can make is in yourself.<br>
+                ABM is your first step toward building the future you dream of."
+            </p>
+            <p class="quote-author">— Your Future Self 💜</p>
+            <div class="quote-paws">🐾 🐾 🐾</div>
+        </div>
+
+        <!-- Professions Section -->
+        <section class="professions-section">
+            <h2 class="section-title fade-in"><span class="cat-face">🐱</span> Career Paths in ABM <span class="cat-face">🐱</span></h2>
+            <div class="professions-grid">
+                <!-- Accountant -->
+                <div class="profession-card fade-in">
+                    <div class="profession-header">
+                        <span class="profession-icon">🧮</span>
+                        <h3 class="profession-name">Certified Public Accountant (CPA)</h3>
+                    </div>
+                    <div class="profession-content">
+                        <p class="profession-desc">
+                            CPAs are financial experts who audit records, prepare taxes, and ensure companies follow financial regulations. They analyze financial data with the precision of a cat stalking its prey, helping businesses make smart decisions and maintain accurate records.
+                        </p>
+                        <div class="skills-container">
+                            <span class="skills-tag">Financial Analysis</span>
+                            <span class="skills-tag">Taxation</span>
+                            <span class="skills-tag">Auditing</span>
+                            <span class="skills-tag">Attention to Detail</span>
+                        </div>
+                        <div class="salary-info">
+                            Salary Range: ₱30,000 - ₱150,000+ monthly
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Entrepreneur -->
+                <div class="profession-card fade-in">
+                    <div class="profession-header">
+                        <span class="profession-icon">🚀</span>
+                        <h3 class="profession-name">Entrepreneur</h3>
+                    </div>
+                    <div class="profession-content">
+                        <p class="profession-desc">
+                            Entrepreneurs create and manage their own businesses, turning innovative ideas into reality. Like an independent cat, you have the freedom to pursue your passions while creating jobs for others and contributing to economic growth.
+                        </p>
+                        <div class="skills-container">
+                            <span class="skills-tag">Innovation</span>
+                            <span class="skills-tag">Risk Management</span>
+                            <span class="skills-tag">Leadership</span>
+                            <span class="skills-tag">Strategic Planning</span>
+                        </div>
+                        <div class="salary-info">
+                            Income Potential: Unlimited! Based on business success
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Marketing Manager -->
+                <div class="profession-card fade-in">
+                    <div class="profession-header">
+                        <span class="profession-icon">📱</span>
+                        <h3 class="profession-name">Marketing Manager</h3>
+                    </div>
+                    <div class="profession-content">
+                        <p class="profession-desc">
+                            Marketing managers develop strategies to promote products and services, building brand awareness with the charm of a cat video going viral. They conduct market research, oversee campaigns, and analyze consumer behavior.
+                        </p>
+                        <div class="skills-container">
+                            <span class="skills-tag">Digital Marketing</span>
+                            <span class="skills-tag">Brand Management</span>
+                            <span class="skills-tag">Consumer Psychology</span>
+                            <span class="skills-tag">Analytics</span>
+                        </div>
+                        <div class="salary-info">
+                            Salary Range: ₱35,000 - ₱120,000+ monthly
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Financial Analyst -->
+                <div class="profession-card fade-in">
+                    <div class="profession-header">
+                        <span class="profession-icon">📊</span>
+                        <h3 class="profession-name">Financial Analyst</h3>
+                    </div>
+                    <div class="profession-content">
+                        <p class="profession-desc">
+                            Financial analysts evaluate investment opportunities with the careful observation of a cat watching birds. They study economic trends, prepare reports, forecast revenues, and recommend strategies for maximizing profits.
+                        </p>
+                        <div class="skills-container">
+                            <span class="skills-tag">Data Analysis</span>
+                            <span class="skills-tag">Forecasting</span>
+                            <span class="skills-tag">Excel Mastery</span>
+                            <span class="skills-tag">Critical Thinking</span>
+                        </div>
+                        <div class="salary-info">
+                            Salary Range: ₱40,000 - ₱130,000+ monthly
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Human Resources Manager -->
+                <div class="profession-card fade-in">
+                    <div class="profession-header">
+                        <span class="profession-icon">👥</span>
+                        <h3 class="profession-name">HR Manager</h3>
+                    </div>
+                    <div class="profession-content">
+                        <p class="profession-desc">
+                            HR managers are the heart of any organization, handling recruitment and workplace culture with the warmth of a purring cat. They ensure companies hire the right talent and keep employees happy and productive.
+                        </p>
+                        <div class="skills-container">
+                            <span class="skills-tag">Recruitment</span>
+                            <span class="skills-tag">Conflict Resolution</span>
+                            <span class="skills-tag">Labor Laws</span>
+                            <span class="skills-tag">Empathy</span>
+                        </div>
+                        <div class="salary-info">
+                            Salary Range: ₱35,000 - ₱100,000+ monthly
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Business Consultant -->
+                <div class="profession-card fade-in">
+                    <div class="profession-header">
+                        <span class="profession-icon">💡</span>
+                        <h3 class="profession-name">Business Consultant</h3>
+                    </div>
+                    <div class="profession-content">
+                        <p class="profession-desc">
+                            Business consultants help companies solve problems with the cleverness of a cat opening doors. They analyze operations, identify weaknesses, and recommend solutions while enjoying variety in their work.
+                        </p>
+                        <div class="skills-container">
+                            <span class="skills-tag">Problem Solving</span>
+                            <span class="skills-tag">Process Improvement</span>
+                            <span class="skills-tag">Communication</span>
+                            <span class="skills-tag">Industry Knowledge</span>
+                        </div>
+                        <div class="salary-info">
+                            Salary Range: ₱50,000 - ₱200,000+ monthly
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <div class="cta-section fade-in">
+            <h2 class="cta-title">Ready to Start Your ABM Journey? 🐱</h2>
+            <p style="font-size: 1.2rem; opacity: 0.95; margin-bottom: 10px; position: relative; z-index: 1;">
+                Enroll now and build the foundation for your dream career!
+            </p>
+            <button class="cta-button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                Back to Top 🐾
+            </button>
+        </div>
+
+        <footer>
+            <div class="footer-cats">🐱 💜 🐱 💜 🐱</div>
+            <p style="font-size: 1.2rem; font-weight: 600; color: var(--deep-purple);">
+                Made with 💜 and 🐾 for future ABM students
+            </p>
+            <div class="social-links">
+                <a onclick="showContact('email')" title="Email">📧</a>
+                <a onclick="showContact('facebook')" title="Facebook">📘</a>
+                <a onclick="showContact('instagram')" title="Instagram">📸</a>
+                <a onclick="showContact('twitter')" title="Twitter">🐦</a>
+            </div>
+            <p style="margin-top: 20px; font-size: 0.9rem; color: var(--text-light);">
+                © 2026 ABM Strand Promotion | Pawsitively the Best Choice! 🐾
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Create floating elements (cats, paws, hearts, ribbons)
+        function createFloatingElements() {
+            const container = document.getElementById('floatingContainer');
+            const elements = ['🐱', '🐾', '💜', '🎀', '🌸', '✨', '🧶', '💕'];
+            
+            setInterval(() => {
+                const item = document.createElement('div');
+                item.className = 'floating-item';
+                const emoji = elements[Math.floor(Math.random() * elements.length)];
+                item.textContent = emoji;
+                
+                // Random styling based on emoji type
+                if (emoji === '🐱') {
+                    item.classList.add('cat-emoji');
+                } else if (emoji === '🐾') {
+                    item.classList.add('paw-emoji');
+                } else if (emoji === '💜' || emoji === '💕') {
+                    item.classList.add('heart-emoji');
+                } else {
+                    item.classList.add('ribbon-emoji');
+                }
+                
+                item.style.left = Math.random() * 100 + '%';
+                item.style.animationDuration = (Math.random() * 15 + 15) + 's';
+                item.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(item);
+                
+                setTimeout(() => item.remove(), 30000);
+            }, 800);
+        }
+
+        // Mouse trail effect
+        let lastTrail = 0;
+        document.addEventListener('mousemove', (e) => {
+            const now = Date.now();
+            if (now - lastTrail > 100) { // Limit trail frequency
+                const trail = document.createElement('div');
+                trail.className = 'paw-trail';
+                trail.textContent = '🐾';
+                trail.style.left = e.pageX + 'px';
+                trail.style.top = e.pageY + 'px';
+                trail.style.transform = `rotate(${Math.random() * 360}deg)`;
+                document.body.appendChild(trail);
+                
+                setTimeout(() => trail.remove(), 1000);
+                lastTrail = now;
+            }
+        });
+
+        // Enter site function - Fixed version
+        function enterSite() {
+            const landing = document.getElementById('landingPage');
+            const main = document.getElementById('mainContent');
+            const btn = document.getElementById('enterBtn');
+            const loading = document.getElementById('loadingCat');
+            
+            // Disable button and show loading
+            btn.disabled = true;
+            btn.style.cursor = 'wait';
+            btn.innerHTML = 'Loading... 🐱';
+            
+            // Show loading cat briefly
+            loading.classList.add('show');
+            
+            setTimeout(() => {
+                loading.classList.remove('show');
+                
+                // Hide landing page
+                landing.classList.add('hidden');
+                
+                // Show main content
+                setTimeout(() => {
+                    main.style.display = 'block';
+                    
+                    // Force reflow
+                    void main.offsetWidth;
+                    
+                    main.classList.add('visible');
+                    
+                    // Initialize scroll animations
+                    initScrollAnimations();
+                    
+                    // Enable scrolling
+                    document.body.style.overflow = 'auto';
+                    document.body.style.overflowX = 'hidden';
+                    
+                    // Completely remove landing page after transition
+                    setTimeout(() => {
+                        landing.style.display = 'none';
+                    }, 800);
+                }, 100);
+            }, 600);
+        }
+
+        // Scroll animations
+        function initScrollAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { 
+                threshold: 0.1, 
+                rootMargin: '0px 0px -50px 0px' 
+            });
+
+            document.querySelectorAll('.fade-in').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Contact popup function
+        function showContact(type) {
+            const messages = {
+                email: '📧 Email us at: abm@school.edu 🐱',
+                facebook: '📘 Like us on Facebook: ABM Strand Official 🐱',
+                instagram: '📸 Follow us on Instagram: @abm_strand 🐱',
+                twitter: '🐦 Follow us on Twitter: @abm_strand 🐱'
+            };
+            
+            // Create custom popup
+            const popup = document.createElement('div');
+            popup.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: white;
+                padding: 30px 50px;
+                border-radius: 25px;
+                border: 4px solid var(--medium-purple);
+                box-shadow: 0 20px 60px rgba(147, 112, 219, 0.3);
+                z-index: 3000;
+                font-family: 'Fredoka', cursive;
+                font-size: 1.3rem;
+                color: var(--deep-purple);
+                text-align: center;
+                animation: popup-appear 0.3s ease;
+            `;
+            popup.innerHTML = `
+                <div style="font-size: 3rem; margin-bottom: 15px;">🐱</div>
+                <div>${messages[type]}</div>
+                <button onclick="this.parentElement.remove()" style="
+                    margin-top: 20px;
+                    background: var(--medium-purple);
+                    color: white;
+                    border: none;
+                    padding: 10px 30px;
+                    border-radius: 20px;
+                    cursor: pointer;
+                    font-family: 'Fredoka', cursive;
+                    font-size: 1rem;
+                ">Close 🐾</button>
+            `;
+            
+            // Add overlay
+            const overlay = document.createElement('div');
+            overlay.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.3);
+                z-index: 2999;
+                backdrop-filter: blur(3px);
+            `;
+            overlay.onclick = () => {
+                popup.remove();
+                overlay.remove();
+            };
+            
+            document.body.appendChild(overlay);
+            document.body.appendChild(popup);
+        }
+
+        // Add click effects to cards
+        document.querySelectorAll('.profession-card, .reason-card').forEach(card => {
+            card.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95) rotate(0deg)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 150);
+            });
+        });
+
+        // Prevent scrolling on landing page initially
+        document.body.style.overflow = 'hidden';
+
+        // Initialize
+        createFloatingElements();
+
+        // Keyboard support
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && !document.getElementById('landingPage').classList.contains('hidden')) {
+                enterSite();
+            }
+        });
+
+        // Add popup animation style
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes popup-appear {
+                0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0; }
+                100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
